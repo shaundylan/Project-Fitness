@@ -1,0 +1,34 @@
+<div class="min-h-screen flex flex-col">
+  <header class="sticky top-0 z-30 border-b border-white/10 backdrop-blur bg-slate/70">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a class="flex items-center gap-2 font-display text-xl font-semibold tracking-tight text-white" [routerLink]="['/']">
+        <span class="h-10 w-10 rounded-xl bg-surf/20 border border-surf/60 text-surf grid place-items-center font-bold">SF</span>
+        {{ brand }}
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm text-white/80">
+        <a class="hover:text-white" [routerLink]="['/workouts']">Workouts</a>
+        <a class="hover:text-white" [routerLink]="['/nutrition/meal-prep']">Nutrition</a>
+        <a class="hover:text-white" [routerLink]="['/community']">Community</a>
+        <a class="hover:text-white" [routerLink]="['/contact']">Contact</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <a class="hidden sm:inline-flex px-3 py-2 text-sm rounded-lg border border-white/10 text-white/80 hover:text-white" [routerLink]="['/login']">Log in</a>
+        <a class="inline-flex px-4 py-2 text-sm rounded-lg bg-ember text-slate font-semibold shadow-glow hover:-translate-y-0.5 transition" [routerLink]="['/signup']">Start free</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <router-outlet></router-outlet>
+  </main>
+
+  <footer class="border-t border-white/10 bg-slate/70 backdrop-blur">
+    <div class="max-w-6xl mx-auto px-4 py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-3 text-white/70 text-sm">
+      <span>Built for movers: daily plans, nutrition, and community in one place.</span>
+      <div class="flex gap-3">
+        <a class="hover:text-white" [routerLink]="['/workouts/90-day-fat-loss']">90 Day Fat Loss</a>
+        <a class="hover:text-white" [routerLink]="['/nutrition/calories']">Calories Tracker</a>
+      </div>
+    </div>
+  </footer>
+</div>

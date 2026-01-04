@@ -1,0 +1,85 @@
+<section class="max-w-6xl mx-auto px-4 py-16 grid gap-12">
+  <div class="grid md:grid-cols-2 gap-10 items-center">
+    <div class="space-y-6">
+      <p class="inline-flex px-3 py-1 rounded-full text-xs font-semibold bg-surf/15 text-surf border border-surf/30">Angular-powered • ShaunFitness</p>
+      <h1 class="font-display text-4xl md:text-5xl leading-tight text-white">Lean, strong, and coached—daily plans, meals, and community in one place.</h1>
+      <p class="text-white/70 max-w-2xl">Built to feel like Pro, but tuned for ShaunFitness: focused tracks for lean muscle, fat loss, daily training, and a 90-day transformation with nutrition alongside.</p>
+      <div class="flex flex-wrap gap-3">
+        <a class="px-5 py-3 rounded-lg bg-ember text-slate font-semibold shadow-glow hover:-translate-y-0.5 transition" [routerLink]="['/workouts/lean-muscle']">Build lean muscle</a>
+        <a class="px-5 py-3 rounded-lg border border-white/10 text-white/90 hover:text-white" [routerLink]="['/workouts/fat-loss']">Drop body fat</a>
+        <a class="px-5 py-3 rounded-lg bg-surf/20 text-surf border border-surf/40" [routerLink]="['/nutrition/calories']">Track calories</a>
+      </div>
+      <div class="flex flex-wrap gap-4 text-sm text-white/70">
+        <span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-ember"></span>Daily workout plans</span>
+        <span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-surf"></span>Meal prep + calories</span>
+        <span class="flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-white/70"></span>Community accountability</span>
+      </div>
+    </div>
+    <div class="glass rounded-3xl p-6 border border-white/10 shadow-glow">
+      <div class="grid gap-4">
+        <h3 class="text-white text-lg font-semibold">Featured tracks</h3>
+        <div class="grid gap-4">
+          @for (program of programs; track program.slug) {
+            <a class="block p-4 rounded-2xl bg-white/5 border border-white/10 hover:border-ember/70 hover:-translate-y-0.5 transition" [routerLink]="['/workouts', program.slug]">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-xs uppercase tracking-wide text-white/60">{{ program.focus }}</p>
+                  <p class="text-lg font-semibold text-white">{{ program.title }}</p>
+                  <p class="text-sm text-white/60">{{ program.highlight }}</p>
+                </div>
+                <div class="px-3 py-2 rounded-lg bg-surf/15 text-surf text-xs font-semibold border border-surf/40">{{ program.sessionsPerWeek }}x/week</div>
+              </div>
+            </a>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="rounded-2xl border border-white/10 bg-white/5 p-6 flex flex-col gap-3">
+      <p class="text-xs font-semibold text-surf">Daily Workouts</p>
+      <h3 class="text-xl text-white font-semibold">Structured daily workout plans</h3>
+      <p class="text-white/70">Conditioning, strength, and mobility in simple day-by-day blocks so you always know what to do.</p>
+      <a class="text-ember font-semibold text-sm" [routerLink]="['/workouts/daily-plan']">View today&apos;s plan →</a>
+    </div>
+    <div class="rounded-2xl border border-white/10 bg-white/5 p-6 flex flex-col gap-3">
+      <p class="text-xs font-semibold text-surf">Nutrition</p>
+      <h3 class="text-xl text-white font-semibold">Meal prep + calorie tracking</h3>
+      <p class="text-white/70">Lean muscle and fat loss menus paired with macro targets. Stay fueled while leaning out.</p>
+      <a class="text-ember font-semibold text-sm" [routerLink]="['/nutrition/meal-prep']">See meal prep →</a>
+    </div>
+    <div class="rounded-2xl border border-white/10 bg-white/5 p-6 flex flex-col gap-3">
+      <p class="text-xs font-semibold text-surf">Community</p>
+      <h3 class="text-xl text-white font-semibold">Accountability that sticks</h3>
+      <p class="text-white/70">Check-ins, small wins, and the 90-day challenge. Train together, stay consistent.</p>
+      <a class="text-ember font-semibold text-sm" [routerLink]="['/community']">Join the community →</a>
+    </div>
+  </div>
+
+  <div class="glass rounded-3xl border border-white/10 p-6">
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+      <div>
+        <p class="text-xs font-semibold text-surf">Meal prep</p>
+        <h3 class="text-2xl text-white font-semibold">Ready-to-run menus</h3>
+        <p class="text-white/70">Save your willpower for training. Prep once, eat on plan.</p>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4 w-full md:max-w-2xl">
+        @for (plan of meals; track plan.title) {
+          <div class="rounded-2xl p-4 bg-white/5 border border-white/10">
+            <div class="flex items-center justify-between">
+              <p class="text-white font-semibold">{{ plan.title }}</p>
+              <span class="text-xs px-2 py-1 rounded bg-surf/15 text-surf border border-surf/30">{{ plan.calories }} kcal</span>
+            </div>
+            <p class="text-white/70 text-sm">P {{ plan.protein }} • C {{ plan.carbs }} • F {{ plan.fats }}</p>
+            <ul class="mt-2 text-white/80 text-sm list-disc list-inside">
+              @for (meal of plan.meals; track meal.name) {
+                <li><span class="font-semibold text-white">{{ meal.name }}:</span> {{ meal.items.join(', ') }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>
