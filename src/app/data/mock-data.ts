@@ -26,6 +26,24 @@ export interface CalorieDay {
   meals: { name: string; calories: number; protein: number; carbs: number; fats: number }[];
 }
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 export interface CommunityPost {
   author: string;
   title: string;

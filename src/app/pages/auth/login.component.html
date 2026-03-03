@@ -5,16 +5,48 @@
     <p class="text-white/70">Access your plans, meals, and check-ins.</p>
   </div>
 
-  <form class="glass rounded-3xl border border-white/10 p-6 space-y-4">
-    <div class="space-y-2">
-      <label class="text-sm text-white/80">Email</label>
-      <input class="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-white" type="email" placeholder="you@example.com" />
+  <form class="glass rounded-3xl border border-white/10 p-6 space-y-4" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <div *ngIf="errorMessage" class="rounded-lg border border-red-500/40 bg-red-500/10 px-3 py-2 text-sm text-red-200">
+      {{ errorMessage }}
     </div>
+
     <div class="space-y-2">
-      <label class="text-sm text-white/80">Password</label>
-      <input class="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-white" type="password" placeholder="••••••••" />
+      <label class="text-sm text-white/80" for="email">Email</label>
+      <input
+        id="email"
+        class="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-white"
+        type="email"
+        formControlName="email"
+        placeholder="you@example.com"
+        [class.border-red-400]="form.controls.email.invalid && form.controls.email.touched"
+        autocomplete="email"
+        required
+      />
+      <p *ngIf="form.controls.email.invalid && form.controls.email.touched" class="text-xs text-red-200">Enter a valid email.</p>
     </div>
-    <button class="w-full px-4 py-3 rounded-lg bg-ember text-slate font-semibold shadow-glow" type="button">Log in</button>
+
+    <div class="space-y-2">
+      <label class="text-sm text-white/80" for="password">Password</label>
+      <input
+        id="password"
+        class="w-full rounded-lg bg-white/5 border border-white/10 px-3 py-2 text-white"
+        type="password"
+        formControlName="password"
+        placeholder="••••••••"
+        [class.border-red-400]="form.controls.password.invalid && form.controls.password.touched"
+        autocomplete="current-password"
+        required
+      />
+      <p *ngIf="form.controls.password.invalid && form.controls.password.touched" class="text-xs text-red-200">Password must be at least 6 characters.</p>
+    </div>
+
+    <button
+      class="w-full px-4 py-3 rounded-lg bg-ember text-slate font-semibold shadow-glow disabled:opacity-60 disabled:cursor-not-allowed"
+      type="submit"
+      [disabled]="form.invalid || loading"
+    >
+      {{ loading ? 'Logging in…' : 'Log in' }}
+    </button>
     <p class="text-center text-white/70 text-sm">No account? <a class="text-ember font-semibold" routerLink="/signup">Start free</a></p>
   </form>
 </section>

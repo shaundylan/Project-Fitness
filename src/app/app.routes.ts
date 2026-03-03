@@ -8,16 +8,17 @@ import { CommunityComponent } from './pages/community/community.component';
 import { ContactComponent } from './pages/contact/contact.component';
 import { LoginComponent } from './pages/auth/login.component';
 import { SignupComponent } from './pages/auth/signup.component';
+import { authGuard } from './guards/auth.guard';
 
 export const routes: Routes = [
-	{ path: '', component: HomeComponent },
+	{ path: '', component: HomeComponent, canActivate: [authGuard] },
 	{ path: 'login', component: LoginComponent },
 	{ path: 'signup', component: SignupComponent },
-	{ path: 'workouts', component: WorkoutsComponent },
-	{ path: 'workouts/:slug', component: ProgramComponent },
-	{ path: 'nutrition/meal-prep', component: MealPrepComponent },
-	{ path: 'nutrition/calories', component: CaloriesComponent },
-	{ path: 'community', component: CommunityComponent },
-	{ path: 'contact', component: ContactComponent },
+	{ path: 'workouts', component: WorkoutsComponent, canActivate: [authGuard] },
+	{ path: 'workouts/:slug', component: ProgramComponent, canActivate: [authGuard] },
+	{ path: 'nutrition/meal-prep', component: MealPrepComponent, canActivate: [authGuard] },
+	{ path: 'nutrition/calories', component: CaloriesComponent, canActivate: [authGuard] },
+	{ path: 'community', component: CommunityComponent, canActivate: [authGuard] },
+	{ path: 'contact', component: ContactComponent, canActivate: [authGuard] },
 	{ path: '**', redirectTo: '' }
 ];
